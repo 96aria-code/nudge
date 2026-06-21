@@ -11,9 +11,22 @@ import {
   Inter_600SemiBold,
 } from '@expo-google-fonts/inter';
 import * as SplashScreen from 'expo-splash-screen';
+import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
+import { AppProvider } from '../context/AppContext';
 
 SplashScreen.preventAutoHideAsync();
+
+// Show notifications as alerts when the app is in the foreground
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -31,9 +44,9 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
-      <StatusBar style="light" />
+    <AppProvider>
+      <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false }} />
-    </>
+    </AppProvider>
   );
 }
