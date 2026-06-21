@@ -1,4 +1,4 @@
-# Nudge
+# NudgeGo
 
 A React Native app that nudges you toward small, daily challenges — one at a time. Built with Expo SDK 54.
 
